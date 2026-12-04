@@ -5,15 +5,17 @@ import MissionBriefing from './stages/MissionBriefing';
 import PuzzleCrypto from './stages/PuzzleCrypto';
 import PuzzleForensics from './stages/PuzzleForensics';
 import PuzzleWebSec from './stages/PuzzleWebSec';
+import PuzzleStego from './stages/PuzzleStego';
+import PuzzleRevEng from './stages/PuzzleRevEng';
 import FinalScreen from './stages/FinalScreen';
 
 export default function CyberEscape() {
   const [stage, setStage] = useState(0);
   const [score, setScore] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(600);
+  const [timeLeft, setTimeLeft] = useState(900); // 15 minutes pour les 5 épreuves
 
   useEffect(() => {
-    if (stage < 2 || stage > 4) return;
+    if (stage < 2 || stage > 6) return;
     const timer = setInterval(() => {
       setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
@@ -29,16 +31,21 @@ export default function CyberEscape() {
   const handleReset = () => {
     setStage(0);
     setScore(0);
-    setTimeLeft(600);
+    setTimeLeft(900);
   };
+
+  const isSplitStage = stage === 5 || stage === 6;
 
   return (
     <div className="ce-desktop" style={{ justifyContent: 'center' }}>
       <div className="ce-deco-slash-top">///////</div>
       <div className="ce-deco-slash-right">///////</div>
 
-      {/* Fenêtre centrale */}
-      <div className="ce-window">
+      {/* Fenêtre centrale (s'élargit automatiquement pour l'écran split du terminal) */}
+      <div
+        className="ce-window"
+        style={isSplitStage ? { width: '95%', maxWidth: '880px' } : undefined}
+      >
         <div className="ce-window-bar">
           <span>CYBER_ESCAPE_2046.EXE</span>
           <div className="ce-win-controls">
@@ -52,10 +59,10 @@ export default function CyberEscape() {
           <div className="ce-window-body">
             <div className="ce-window-header-tag">--- SYSTEM ERROR ---</div>
 
-            {stage >= 2 && stage <= 4 && (
+            {stage >= 2 && stage <= 6 && (
               <div className="ce-hud-bar">
-                <span>👾 ÉTAPE: {stage - 1}/3</span>
-                <span>⭐ SCORE: {score}/100</span>
+                <span>👾 ÉTAPE: {stage - 1}/5</span>
+                <span>⭐ SCORE: {score}/400</span>
                 <span className={timeLeft <= 60 ? 'ce-danger' : ''}>
                   ⏳ {formatTime(timeLeft)}
                 </span>
@@ -89,6 +96,22 @@ export default function CyberEscape() {
               />
             )}
             {stage === 5 && (
+              <PuzzleStego
+                onSolve={() => {
+                  setScore((s) => s + 100);
+                  setStage(6);
+                }}
+              />
+            )}
+            {stage === 6 && (
+              <PuzzleRevEng
+                onSolve={() => {
+                  setScore((s) => s + 200);
+                  setStage(7);
+                }}
+              />
+            )}
+            {stage === 7 && (
               <FinalScreen score={score} timeLeft={timeLeft} onRestart={handleReset} />
             )}
 

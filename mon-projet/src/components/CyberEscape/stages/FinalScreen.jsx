@@ -324,7 +324,7 @@ export default function FinalScreen({ score, timeLeft, onRestart }) {
             </div>
             <div className="ce-holo-stats">
               <span>⏱️ {mins}:{secs}</span>
-              <span>🛡️ 3/3 LOCKS</span>
+             <span>🛡️ 5/5 LOCKS</span>
             </div>
             <div className="ce-holo-barcode">|||| ||| || |||| | ||| |||| ||</div>
           </div>
